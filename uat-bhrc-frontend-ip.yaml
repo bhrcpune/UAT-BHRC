@@ -17,7 +17,7 @@ spec:
           image: 014498634556.dkr.ecr.ap-south-1.amazonaws.com/bhrc-dev-frontend-ip:latest
           imagePullPolicy: Always
           ports:
-            - containerPort: 3003
+            - containerPort: 3008
       imagePullSecrets:
         - name: regcred
 ---
@@ -30,5 +30,5 @@ spec:
     app: frontend-ip
   ports:
     - port: 80
-      targetPort: 3003
+      targetPort: 3008
   type: ClusterIP
