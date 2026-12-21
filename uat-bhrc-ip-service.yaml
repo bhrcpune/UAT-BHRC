@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ip-service
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ip-service
+  template:
+    metadata:
+      labels:
+        app: ip-service
+    spec:
+      containers:
+        - name: ip-service
+          image: 014498634556.dkr.ecr.ap-south-1.amazonaws.com/bhrc-dev-ip-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3007
+      imagePullSecrets:
+        - name: regcred
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ip-service
+spec:
+  selector:
+    app: ip-service
+  ports:
+    - port: 80
+      targetPort: 3007
+  type: ClusterIP
