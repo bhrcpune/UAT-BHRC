@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-ip
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: frontend-ip
+  template:
+    metadata:
+      labels:
+        app: frontend-ip
+    spec:
+      containers:
+        - name: frontend-ip
+          image: 014498634556.dkr.ecr.ap-south-1.amazonaws.com/bhrc-dev-frontend-ip:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3003
+      imagePullSecrets:
+        - name: regcred
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-ip
+spec:
+  selector:
+    app: frontend-ip
+  ports:
+    - port: 80
+      targetPort: 3003
+  type: ClusterIP
