@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: tenant
-          image: "014498634556.dkr.ecr.ap-south-1.amazonaws.com/uat-bhrc-tenant:20260910082036"
+          image: "014498634556.dkr.ecr.ap-south-1.amazonaws.com/uat-bhrc-tenant:20261221065251"
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
