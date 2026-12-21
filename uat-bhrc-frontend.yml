@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: 014498634556.dkr.ecr.ap-south-1.amazonaws.com/uat-bhrc-frontend:20260910075022
+          image: 014498634556.dkr.ecr.ap-south-1.amazonaws.com/uat-bhrc-frontend:20261221075052
           imagePullPolicy: Always
           ports:
             - containerPort: 3005
